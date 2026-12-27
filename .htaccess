@@ -1,0 +1,4 @@
+# Hide deployment and internal files from visitors (they get "404 Not Found")
+RedirectMatch 404 ^/\.git
+RedirectMatch 404 ^/README\.txt$
+RedirectMatch 404 \.zip$
