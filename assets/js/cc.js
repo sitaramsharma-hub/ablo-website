@@ -500,7 +500,7 @@
   }
 
   // Shared helpers for page scripts (collection.js, product.js ...)
-  WC.ui = { card: card, icon: icon, url: url, coll: coll, prodUrl: prodUrl, esc: esc, money: money, was: was, save: save, cut: cut, byId: byId, initCarousels: initCarousels, ctrlHtml: ctrlHtml, openDrawer: openDrawer, closeDrawer: closeDrawer, toast: toast };
+  WC.ui = { card: card, icon: icon, url: url, coll: coll, prodUrl: prodUrl, esc: esc, money: money, was: was, save: save, cut: cut, byId: byId, initCarousels: initCarousels, ctrlHtml: ctrlHtml, openDrawer: openDrawer, closeDrawer: closeDrawer, toast: toast, addToCart: addToCart, abvLine: abvLine };
 
   function init() {
     renderHeader(); renderFooter(); bind(); bindMega(); bindSearch(); home();

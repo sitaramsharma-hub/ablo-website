@@ -86,3 +86,22 @@ TO EDIT
     bottle cut-outs; replace with real photos, about 1920 x 560)
   * Out-of-stock products: set  stock: 'out-of-stock'  in products.js -> card shows a pink "Sold Out"
   * The header search now opens collections/all.html with the results.
+
+PAGE 3 - PRODUCT PAGE  (products/product.html?id=<product id>)
+---------------------------------------------------------------
+One page shows every product: the ?id= in the link picks the bottle from
+assets/js/products.js (e.g. products/product.html?id=jinro-is-back-soju).
+Every product card on the site already links here.
+
+Sections: breadcrumb, photo with SAVE badge, name / size / description,
+price, quantity + Add To Cart, Product Details and Delivery dropdowns,
+grey "about" band with tasting notes and Country / Vintage-or-Alcohol /
+Style box, Craft Cocktails (2 recipes per category), You may also like
+carousel, and a sticky Add To Cart bar that appears when you scroll down.
+
+Edit in assets/js/product.js:
+  - DELIVERY  [PLACEHOLDER] pickup / delivery wording and timings
+  - RECIPES   cocktail ideas per category
+Product text (description, tasting notes, sizes, prices) comes from
+assets/js/products.js. Add more photos to a product's "gallery" list and
+thumbnails appear under the main photo automatically.
