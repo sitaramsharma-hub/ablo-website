@@ -74,10 +74,10 @@
      ====================================================================== */
   var VIEW_ALL = 'View all';
   var MENU = [
-    { label: 'Soju', href: coll('spirits', { type: 'Soju' }), discover: ['Discover all Soju', coll('spirits', { type: 'Soju' })],
+    { label: 'Soju', href: coll('soju'), discover: ['Discover all Soju', coll('soju')],
       cols: [
-        { h: 'Classic Soju', links: [['Original', coll('spirits', { type: 'Soju', q: 'original' })], ['Fresh', coll('spirits', { type: 'Soju', q: 'fresh' })], ['Zero Sugar', coll('spirits', { type: 'Soju', q: 'zero' })], ['Premium 24%', byLink('jinro-24-soju')], [VIEW_ALL, coll('spirits', { type: 'Soju' })]] },
-        { h: 'Flavoured Soju', links: [['Strawberry', byLink('jinro-strawberry-soju')], ['Grapefruit', byLink('jinro-grapefruit-soju')], ['Green Grape', byLink('jinro-green-grape-soju')], ['Apricot', byLink('lotte-saero-apricot-soju')], ['Lychee', byLink('hallasan-lychee-soju')], ['Pineapple', byLink('hallasan-pineapple-soju')], [VIEW_ALL, coll('spirits', { type: 'Flavoured Soju' })]] },
+        { h: 'Classic Soju', links: [['Original', coll('soju', { type: 'Soju', q: 'original' })], ['Fresh', coll('soju', { type: 'Soju', q: 'fresh' })], ['Zero Sugar', coll('soju', { type: 'Soju', q: 'zero' })], ['Premium 24%', byLink('jinro-24-soju')], [VIEW_ALL, coll('soju', { type: 'Soju' })]] },
+        { h: 'Flavoured Soju', links: [['Strawberry', byLink('jinro-strawberry-soju')], ['Grapefruit', byLink('jinro-grapefruit-soju')], ['Green Grape', byLink('jinro-green-grape-soju')], ['Apricot', byLink('lotte-saero-apricot-soju')], ['Lychee', byLink('hallasan-lychee-soju')], ['Pineapple', byLink('hallasan-pineapple-soju')], [VIEW_ALL, coll('soju', { type: 'Flavoured Soju' })]] },
         { h: 'Brands', rule: true, links: [['Jinro', coll('all', { brand: 'Jinro' })], ['Lotte', coll('all', { brand: 'Lotte' })], ['Hallasan', coll('all', { brand: 'Hallasan' })], [VIEW_ALL, url('pages/brands.html')]] }
       ], title: 'Soju', pick: function (p) { return p.category === 'soju'; } },
     { label: 'Wine', href: coll('wine'), discover: ['Discover all Wine', coll('wine')],
@@ -96,7 +96,7 @@
       cols: [
         { h: 'Rum', links: [['Gold Rum', byLink('broken-oak-northern-gold-rum')], ['Aged Rum', byLink('latitude-55-kakwa-rum')], [VIEW_ALL, coll('spirits', { type: 'Rum' })]] },
         { h: 'Gin', links: [['Craft Gin', byLink('latitude-55-northern-hare-gin')], [VIEW_ALL, coll('spirits', { type: 'Gin' })]] },
-        { h: 'Other Spirits', rule: true, links: [['Soju', coll('spirits', { type: 'Soju' })], ['Flavoured Soju', coll('spirits', { type: 'Flavoured Soju' })], ['Whisky', coll('whisky')], [VIEW_ALL, coll('spirits')]] }
+        { h: 'Other Spirits', rule: true, links: [['Soju', coll('soju')], ['Flavoured Soju', coll('soju', { type: 'Flavoured Soju' })], ['Whisky', coll('whisky')], [VIEW_ALL, coll('spirits')]] }
       ], title: 'Spirits', pick: function (p) { return ['rum', 'gin', 'whisky', 'soju'].indexOf(p.category) > -1 && p.type !== 'Flavoured Soju'; } },
     { label: 'Beer', href: coll('beer'), discover: ['Discover all Beer', coll('beer')],
       cols: [
@@ -111,11 +111,11 @@
         { h: 'Upcoming Events', rule: true, links: [['Discover our tastings & in-store events', url('pages/about.html#events')]] }
       ] },
     { label: 'Specials', href: coll('offers'), discover: ['Discover all Deals', coll('offers')],
-      cols: [{ h: 'Daily Deals', wide: true, links: [['Soju', coll('spirits', { type: 'Soju' })], ['Whisky', coll('whisky')], ['Wine', coll('wine')], ['Beer', coll('beer')], ['Shop all offers', coll('offers')]] }],
+      cols: [{ h: 'Daily Deals', wide: true, links: [['Soju', coll('soju')], ['Whisky', coll('whisky')], ['Wine', coll('wine')], ['Beer', coll('beer')], ['Shop all offers', coll('offers')]] }],
       title: 'Specials', pick: function (p) { return !!was(p); } },
     { label: 'Explore', href: url('pages/about.html'),
       cols: [
-        { h: 'New Arrivals', links: [['Soju', coll('spirits', { type: 'Soju', sort: 'newest' })], ['Whisky', coll('whisky', { sort: 'newest' })], ['Sparkling', coll('champagne', { sort: 'newest' })]] },
+        { h: 'New Arrivals', links: [['Soju', coll('soju', { sort: 'newest' })], ['Whisky', coll('whisky', { sort: 'newest' })], ['Sparkling', coll('champagne', { sort: 'newest' })]] },
         { h: 'Gift Center', links: [['Gift Sets', coll('gifts')], ['Fine & Rare', coll('all', { sort: 'price-desc' })], ['Gift Card', url('pages/contact.html')], [VIEW_ALL, coll('gifts')]] },
         { h: 'AB Liquor Outlet', rule: true, links: [['Our Story', url('pages/about.html')], ['Latest News', url('pages/about.html#news')], ['Store Hours', url('pages/contact.html#hours')], ['Contact Us', url('pages/contact.html')]] }
       ], title: 'Explore', pick: function (p) { return p.badge === 'new' || p.featured; } }
@@ -156,7 +156,7 @@
         '<div class="wrap hdr-top">' +
           '<div style="display:flex;align-items:center;gap:14px"><button class="hdr-burger" type="button" aria-label="Open menu" data-open-menu>' + icon('menu') + '</button>' +
           '<a class="hdr-logo" href="' + url('index.html') + '" aria-label="AB Liquor Outlet home"><img src="' + url('assets/images/logo/ablo-logo-dark.png') + '" alt="AB Liquor Outlet" width="640" height="202"></a></div>' +
-          '<div class="hdr-search"><form action="' + url('pages/search.html') + '" role="search"><button type="submit" aria-label="Search">' + icon('search') + '</button>' +
+          '<div class="hdr-search"><form action="' + url('collections/all.html') + '" role="search"><button type="submit" aria-label="Search">' + icon('search') + '</button>' +
             '<input type="search" name="q" autocomplete="off" aria-label="Search products" placeholder="What are you looking for?" data-search>' +
             '<button class="hdr-shuffle" type="button" aria-label="Surprise me — open a random bottle" title="Surprise me" data-shuffle>' + icon('shuffle') + '</button></form><div class="suggest" data-suggest role="listbox"></div></div>' +
           '<div class="hdr-icons"><a href="' + url('pages/wishlist.html') + '" aria-label="Wishlist">' + icon('heart') + '</a>' +
@@ -186,7 +186,7 @@
         '<div class="ftr-brand"><a class="ftr-logo" href="' + url('index.html') + '"><img src="' + url('assets/images/logo/ablo-logo-dark.png') + '" alt="AB Liquor Outlet" width="640" height="202" loading="lazy"></a>' +
           '<div class="ftr-stores"><h3>Visit Our Stores</h3>' + stores + '</div>' +
           '<div class="ftr-socials"><a href="#" aria-label="Facebook">' + icon('facebook') + '</a><a href="#" aria-label="Instagram">' + icon('instagram') + '</a><a href="#" aria-label="X">' + icon('xsoc') + '</a></div></div>' +
-        col('Our Collection', [['Soju', coll('spirits', { type: 'Soju' })], ['Whisky', coll('whisky')], ['Wine', coll('wine')], ['Spirits', coll('spirits')], ['Beer', coll('beer')]]) +
+        col('Our Collection', [['Soju', coll('soju')], ['Whisky', coll('whisky')], ['Wine', coll('wine')], ['Spirits', coll('spirits')], ['Beer', coll('beer')]]) +
         col('Service &amp; Support', [['Contact', url('pages/contact.html')], ['FAQ', url('pages/faq.html')], ['Shipping', url('pages/shipping.html')], ['Returns', url('pages/returns.html')], ['About Us', url('pages/about.html')]]) +
         col('Your Information', [['My Account', url('pages/account.html')], ['Wishlist', url('pages/wishlist.html')], ['Order', url('pages/cart.html')], ['Privacy', url('pages/privacy.html')], ['Terms', url('pages/terms.html')]]) +
       '</div><div class="wrap ftr-bottom"><p>&copy; ' + new Date().getFullYear() + ' AB Liquor Outlet (ABLO). Please drink responsibly. You must be ' + STORE.legalAge + '+ to purchase alcohol in Alberta; ID is checked on delivery.</p>' +
@@ -310,7 +310,7 @@
       if (q.length < 2) { box.classList.remove('is-open'); return; }
       var res = WC.products.filter(function (p) { return (p.name + ' ' + p.brand + ' ' + p.type + ' ' + p.category).toLowerCase().indexOf(q) > -1; }).slice(0, 6);
       box.innerHTML = res.length ? res.map(function (p) { return '<a href="' + prodUrl(p) + '" role="option"><img src="' + img(p) + '" alt=""><span>' + esc(p.name) + '<small>' + esc(p.brand) + ' · ' + esc(p.size) + '</small></span><b>' + money(p.price) + '</b></a>'; }).join('') +
-        '<a class="all" href="' + url('pages/search.html?q=' + encodeURIComponent(q)) + '">See all results for “' + esc(q) + '”</a>' : '<p class="none">No bottles match “' + esc(q) + '”.</p>';
+        '<a class="all" href="' + url('collections/all.html?q=' + encodeURIComponent(q)) + '">See all results for “' + esc(q) + '”</a>' : '<p class="none">No bottles match “' + esc(q) + '”.</p>';
       box.classList.add('is-open');
     }
     input.addEventListener('input', render); input.addEventListener('focus', render);
@@ -351,7 +351,7 @@
     }
     return '<article class="pc"><a class="pc-img" href="' + prodUrl(p) + '" tabindex="-1">' + (s ? '<span class="save"><small>SAVE</small>$' + s + '</span>' : '') + '<img src="' + img(p) + '" alt="' + esc(p.name) + '" loading="lazy" width="330" height="330"></a>' +
       '<h3 class="pc-name"><a href="' + prodUrl(p) + '">' + esc(p.name) + '</a></h3><div class="pc-foot"><p class="pc-meta">' + esc(abvLine(p)) + '</p><p class="pc-price">' + (w ? '<s>' + money(w) + '</s>' : '') + '<span>' + money(p.price) + '</span></p>' +
-      '<button class="pc-btn" type="button" data-add="' + p.id + '">Add To Cart</button></div></article>';
+      (p.stock === 'out-of-stock' ? '<button class="pc-btn is-sold" type="button" disabled>Sold Out</button>' : '<button class="pc-btn" type="button" data-add="' + p.id + '">Add To Cart</button>') + '</div></article>';
   }
 
   /* ======================================================================
@@ -382,7 +382,7 @@
 
     // Shop by category tabs
     var TABS = [
-      { key: 'soju', label: 'Soju', icon: 'jinro-is-back-soju', f: function (p) { return p.category === 'soju'; }, promo: 'jinro-24-soju', all: ['Shop All Soju', coll('spirits', { type: 'Soju' })], g: ['#1B5E3B', '#0A2A1A'] },
+      { key: 'soju', label: 'Soju', icon: 'jinro-is-back-soju', f: function (p) { return p.category === 'soju'; }, promo: 'jinro-24-soju', all: ['Shop All Soju', coll('soju')], g: ['#1B5E3B', '#0A2A1A'] },
       { key: 'whisky', label: 'Whisky', icon: 'latitude-55-canadian-whisky', f: function (p) { return ['whisky', 'rum'].indexOf(p.category) > -1; }, promo: 'latitude-55-canadian-whisky', all: ['Shop All Whisky', coll('whisky')], g: ['#7A4A14', '#2A1606'] },
       { key: 'wine', label: 'Wine', icon: 'escorihuela-1884-cabernet-sauvignon', f: function (p) { return p.category === 'wine' || p.category === 'champagne'; }, promo: 'escorihuela-1884-limited-production-malbec', all: ['Shop All Wine', coll('wine')], g: ['#5C1020', '#1E060B'] },
       { key: 'spirits', label: 'Spirits', icon: 'latitude-55-northern-hare-gin', f: function (p) { return ['gin', 'rum', 'soju'].indexOf(p.category) > -1 && p.type !== 'Flavoured Soju'; }, promo: 'latitude-55-northern-hare-gin', all: ['Shop All Spirits', coll('spirits')], g: ['#1D3150', '#08101C'] },
@@ -412,8 +412,8 @@
 
     // Shop by spirits (switchable with the heading dropdown)
     var SETS = {
-      Spirits: [['Soju', 'jinro-chamisul-fresh-soju', coll('spirits', { type: 'Soju' })], ['Whisky', 'latitude-55-canadian-whisky', coll('whisky')], ['Rum', 'latitude-55-kakwa-rum', coll('spirits', { type: 'Rum' })], ['Gin', 'latitude-55-northern-hare-gin', coll('spirits', { type: 'Gin' })], ['Flavoured Soju', 'jinro-green-grape-soju', coll('spirits', { type: 'Flavoured Soju' })], ['Flavoured Whisky', 'broken-oak-cinnamon-whisky', coll('whisky', { type: 'Flavoured Whisky' })]],
-      Soju: [['Jinro', 'jinro-is-back-soju', coll('all', { brand: 'Jinro' })], ['Lotte Saero', 'lotte-saero-zero-sugar-soju', coll('all', { brand: 'Lotte' })], ['Hallasan', 'hallasan-pineapple-soju', coll('all', { brand: 'Hallasan' })], ['Premium 24%', 'jinro-24-soju', byLink('jinro-24-soju')], ['Zero Sugar', 'jinro-is-back-zero-sugar-soju', coll('spirits', { type: 'Soju' })], ['Fruit Flavours', 'jinro-strawberry-soju', coll('spirits', { type: 'Flavoured Soju' })]],
+      Spirits: [['Soju', 'jinro-chamisul-fresh-soju', coll('soju')], ['Whisky', 'latitude-55-canadian-whisky', coll('whisky')], ['Rum', 'latitude-55-kakwa-rum', coll('spirits', { type: 'Rum' })], ['Gin', 'latitude-55-northern-hare-gin', coll('spirits', { type: 'Gin' })], ['Flavoured Soju', 'jinro-green-grape-soju', coll('soju', { type: 'Flavoured Soju' })], ['Flavoured Whisky', 'broken-oak-cinnamon-whisky', coll('whisky', { type: 'Flavoured Whisky' })]],
+      Soju: [['Jinro', 'jinro-is-back-soju', coll('all', { brand: 'Jinro' })], ['Lotte Saero', 'lotte-saero-zero-sugar-soju', coll('all', { brand: 'Lotte' })], ['Hallasan', 'hallasan-pineapple-soju', coll('all', { brand: 'Hallasan' })], ['Premium 24%', 'jinro-24-soju', byLink('jinro-24-soju')], ['Zero Sugar', 'jinro-is-back-zero-sugar-soju', coll('soju', { q: 'zero' })], ['Fruit Flavours', 'jinro-strawberry-soju', coll('soju', { type: 'Flavoured Soju' })]],
       'Wine & Beer': [['Red Wine', 'escorihuela-1884-limited-production-malbec', coll('wine')], ['Prosecco', 'gigglewater-prosecco', coll('champagne')], ['Rosé Bubbles', 'gigglewater-prosecco-rose', coll('champagne', { type: 'Prosecco Rosé' })], ['Craft Beer', 'bow-river-gingerbread-lager', coll('beer')], ['Stout', 'leviathan-imperial-stout', coll('beer', { type: 'Imperial Stout' })], ['Non-Alcoholic', 'non-alcoholic-tropical-sour', coll('beer', { type: 'Non-Alcoholic' })]]
     };
     var spTrack = document.querySelector('[data-spirits]'), spLabel = document.querySelector('[data-sp-label]'), spBtn = document.querySelector('[data-sp-pick]'), spMenu = document.querySelector('[data-sp-menu]');
@@ -499,8 +499,13 @@
     });
   }
 
+  // Shared helpers for page scripts (collection.js, product.js ...)
+  WC.ui = { card: card, icon: icon, url: url, coll: coll, prodUrl: prodUrl, esc: esc, money: money, was: was, save: save, cut: cut, byId: byId, initCarousels: initCarousels, ctrlHtml: ctrlHtml, openDrawer: openDrawer, closeDrawer: closeDrawer, toast: toast };
+
   function init() {
-    renderHeader(); renderFooter(); bind(); bindMega(); bindSearch(); home(); renderCart(); initCarousels(document.querySelector('main')); ageGate();
+    renderHeader(); renderFooter(); bind(); bindMega(); bindSearch(); home();
+    var pg = WC.pages && WC.pages[document.body.dataset.page]; if (pg) pg();
+    renderCart(); initCarousels(document.querySelector('main')); ageGate();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })(window.WC);

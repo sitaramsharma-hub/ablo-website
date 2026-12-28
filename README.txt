@@ -53,3 +53,36 @@ NOTES
   * SOJU replaces SCOTCH in the menu (ABLO's catalogue has no Scotch); BEER was added.
   * Cart is saved in the browser until a real checkout is connected.
   * Age check: 18+ (Alberta legal age), remembered after "Yes".
+
+==================================================================
+PAGE 2: COLLECTION PAGES  (collections/*.html)
+
+  collections/all.html        Shop All (also used for search results: all.html?q=peach)
+  collections/soju.html       Soju
+  collections/wine.html       Wine (red + sparkling)
+  collections/whisky.html     Whisky
+  collections/spirits.html    Spirits (soju, rum, gin)
+  collections/beer.html       Beer
+  collections/champagne.html  Sparkling
+  collections/gifts.html      Gift Ideas
+  collections/offers.html     Special Offers (every product with a "was" price)
+
+LAYOUT (same as the reference collection page)
+  1 Banner with breadcrumb and big title
+  2 Black "Shop By ... Types" carousel (tiles open the page already filtered)
+  3 "Shop ..." heading, FILTER button, "Showing 1-24 out of N", Sort By
+  4 4-column product grid (3 on tablets, 2 on phones), 24 per page + Load More
+  5 Subscribe + footer
+
+FILTERS (left drawer, choices apply with "Apply Filters")
+  Type, Category, Price, On Sale, Brand, Country, Region, Size, Availability.
+  Active filters show as removable chips. Filters and sort are kept in the page
+  address, so menu links (e.g. soju.html?type=Flavoured+Soju) and shared links
+  open already filtered.
+
+TO EDIT
+  * Page titles, which products a page shows, and the type tiles -> COLLS in assets/js/collection.js
+  * Banner pictures -> assets/images/banners/collection-<name>.jpg (placeholders made from the
+    bottle cut-outs; replace with real photos, about 1920 x 560)
+  * Out-of-stock products: set  stock: 'out-of-stock'  in products.js -> card shows a pink "Sold Out"
+  * The header search now opens collections/all.html with the results.
