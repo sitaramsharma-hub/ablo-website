@@ -114,7 +114,7 @@
           '<p class="pd-size">' + esc(U.abvLine(p)) + '</p>' +
           '<p class="pd-desc">' + esc(p.description) + '</p>' +
           priceHtml('pd-price') +
-          '<div class="pd-buy" data-buy>' + qtyHtml('main') + buyBtn() + '</div>' +
+          '<div class="pd-buy" data-buy>' + qtyHtml('main') + buyBtn() + U.wishBtn(p, 'pd-wish') + '</div>' +
           '<div class="pd-acc">' +
             '<details><summary><h2>Product Details</h2>' + icon('down') + '</summary><dl class="pd-details">' + details.map(function (d) { return '<div><dt>' + d[0] + ':</dt><dd>' + esc(d[1]) + '</dd></div>'; }).join('') + '</dl></details>' +
             '<details><summary><h2>Delivery</h2>' + icon('down') + '</summary><ul class="pd-delivery">' + DELIVERY.map(function (d) { return '<li>' + dIcon(d[0]) + '<span><b>' + esc(d[1]) + '</b><small>' + esc(d[2]) + '</small></span><em>' + esc(d[3]) + '</em></li>'; }).join('') + '</ul></details>' +

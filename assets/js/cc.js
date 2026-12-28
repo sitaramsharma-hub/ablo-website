@@ -62,6 +62,7 @@
     repeat: '<path d="M17 2l4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 0 1-3 3H3"/>',
     facebook: '<path d="M15 3h-2.5A3.5 3.5 0 0 0 9 6.5V9H7v3h2v9h3v-9h2.5l.5-3h-3V7a1 1 0 0 1 1-1h2z"/>',
     instagram: '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/>',
+    trash: '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/>', eye: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>', eyeoff: '<path d="M3 3l18 18M10.6 5.1A10.4 10.4 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.2 4.2M6.6 6.6A17 17 0 0 0 2 12s3.5 7 10 7a9.7 9.7 0 0 0 5.4-1.6M9.9 9.9a3 3 0 0 0 4.2 4.2"/>', lock: '<rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',
     xsoc: '<path d="M4 4l16 16M20 4 4 20"/>'
   };
   function icon(n, cls) { return '<svg class="icon' + (cls ? ' ' + cls : '') + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + P[n] + '</svg>'; }
@@ -159,7 +160,7 @@
           '<div class="hdr-search"><form action="' + url('collections/all.html') + '" role="search"><button type="submit" aria-label="Search">' + icon('search') + '</button>' +
             '<input type="search" name="q" autocomplete="off" aria-label="Search products" placeholder="What are you looking for?" data-search>' +
             '<button class="hdr-shuffle" type="button" aria-label="Surprise me — open a random bottle" title="Surprise me" data-shuffle>' + icon('shuffle') + '</button></form><div class="suggest" data-suggest role="listbox"></div></div>' +
-          '<div class="hdr-icons"><a href="' + url('pages/wishlist.html') + '" aria-label="Wishlist">' + icon('heart') + '</a>' +
+          '<div class="hdr-icons"><a href="' + url('pages/wishlist.html') + '" aria-label="Wishlist">' + icon('heart') + '<span class="hdr-count" data-wish-count data-n="0">0</span></a>' +
             '<a href="' + url('pages/account.html') + '" aria-label="My account">' + icon('user') + '</a>' +
             '<button type="button" aria-label="Open cart" data-open-cart>' + icon('cart') + '<span class="hdr-count" data-cart-count data-n="0">0</span></button></div>' +
         '</div>' +
@@ -208,9 +209,31 @@
   /* ======================================================================
      Cart (stored in the browser until checkout is connected)
      ====================================================================== */
+  var WISH_KEY = 'ablo_wish';
+  function wish() { return (store(WISH_KEY) || []).filter(function (id) { return byId(id); }); }
+  function inWish(id) { return wish().indexOf(id) > -1; }
+  function toggleWish(id) {
+    var w = wish(), i = w.indexOf(id), on = i < 0;
+    if (on) w.unshift(id); else w.splice(i, 1);
+    store(WISH_KEY, w); renderWish(); return on;
+  }
+  function wishBtn(p, cls) {
+    var on = inWish(p.id);
+    return '<button class="' + (cls || 'pc-wish') + '" type="button" data-wish="' + p.id + '" aria-pressed="' + on + '" aria-label="' + (on ? 'Remove ' : 'Add ') + esc(p.name) + (on ? ' from' : ' to') + ' wishlist">' + icon('heart') + '</button>';
+  }
+  function renderWish() {
+    var w = wish();
+    document.querySelectorAll('[data-wish-count]').forEach(function (e) { e.textContent = w.length; e.dataset.n = w.length; });
+    document.querySelectorAll('[data-wish]').forEach(function (b) {
+      var on = w.indexOf(b.dataset.wish) > -1, p = byId(b.dataset.wish);
+      b.setAttribute('aria-pressed', on); if (p) b.setAttribute('aria-label', (on ? 'Remove ' : 'Add ') + p.name + (on ? ' from' : ' to') + ' wishlist');
+    });
+    document.dispatchEvent(new CustomEvent('ablo:wish'));
+  }
+
   var CART_KEY = 'ablo_cart';
   function cart() { return store(CART_KEY) || []; }
-  function setCart(c) { store(CART_KEY, c); renderCart(); }
+  function setCart(c) { store(CART_KEY, c); renderCart(); document.dispatchEvent(new CustomEvent('ablo:cart')); }
   function addToCart(id, qty) {
     var c = cart(), line = c.find(function (l) { return l.id === id; });
     if (line) line.qty = Math.min(24, line.qty + qty); else c.push({ id: id, qty: qty });
@@ -345,11 +368,11 @@
     opts = opts || {};
     var s = save(p), w = was(p);
     if (opts.flash) {
-      return '<article class="pc is-flash"><span class="flash-tag">' + icon('bolt') + 'Flash Sale</span><a class="pc-img" href="' + prodUrl(p) + '" tabindex="-1">' + (s ? '<span class="save"><small>SAVE</small>$' + s + '</span>' : '') + '<img src="' + img(p) + '" alt="' + esc(p.name) + '" loading="lazy" width="330" height="330"></a>' +
+      return '<article class="pc is-flash"><span class="flash-tag">' + icon('bolt') + 'Flash Sale</span>' + wishBtn(p) + '<a class="pc-img" href="' + prodUrl(p) + '" tabindex="-1">' + (s ? '<span class="save"><small>SAVE</small>$' + s + '</span>' : '') + '<img src="' + img(p) + '" alt="' + esc(p.name) + '" loading="lazy" width="330" height="330"></a>' +
         '<div class="pc-body"><h3 class="pc-name"><a href="' + prodUrl(p) + '">' + esc(p.name) + '</a></h3><p class="pc-meta">' + esc(abvLine(p)) + '</p><p class="pc-price">' + (w ? '<s>' + money(w) + '</s>' : '') + '<b>' + money(p.price) + '</b></p></div>' +
         '<div class="pc-foot"><div class="flash-band"><span data-flash-left>Deal ends soon</span><div class="bar"><span data-flash-bar style="width:40%"></span></div></div><button class="pc-btn" type="button" data-add="' + p.id + '">Add To Cart</button></div></article>';
     }
-    return '<article class="pc"><a class="pc-img" href="' + prodUrl(p) + '" tabindex="-1">' + (s ? '<span class="save"><small>SAVE</small>$' + s + '</span>' : '') + '<img src="' + img(p) + '" alt="' + esc(p.name) + '" loading="lazy" width="330" height="330"></a>' +
+    return '<article class="pc">' + wishBtn(p) + '<a class="pc-img" href="' + prodUrl(p) + '" tabindex="-1">' + (s ? '<span class="save"><small>SAVE</small>$' + s + '</span>' : '') + '<img src="' + img(p) + '" alt="' + esc(p.name) + '" loading="lazy" width="330" height="330"></a>' +
       '<h3 class="pc-name"><a href="' + prodUrl(p) + '">' + esc(p.name) + '</a></h3><div class="pc-foot"><p class="pc-meta">' + esc(abvLine(p)) + '</p><p class="pc-price">' + (w ? '<s>' + money(w) + '</s>' : '') + '<span>' + money(p.price) + '</span></p>' +
       (p.stock === 'out-of-stock' ? '<button class="pc-btn is-sold" type="button" disabled>Sold Out</button>' : '<button class="pc-btn" type="button" data-add="' + p.id + '">Add To Cart</button>') + '</div></article>';
   }
@@ -482,6 +505,11 @@
         el.textContent = 'Added ✓'; el.classList.add('is-added'); setTimeout(function () { el.textContent = 'Add To Cart'; el.classList.remove('is-added'); }, 1500);
         toast(p.name + ' added to cart'); return;
       }
+      if ((el = t.closest('[data-wish]'))) {
+        var wp = byId(el.dataset.wish), on = toggleWish(wp.id);
+        el.classList.remove('is-pop'); void el.offsetWidth; el.classList.add('is-pop');
+        toast(on ? wp.name + ' saved to your wishlist' : wp.name + ' removed from your wishlist'); return;
+      }
       if (t.closest('[data-open-cart]')) { openDrawer('cartDrawer'); return; }
       if (t.closest('[data-open-menu]')) { openDrawer('mobileNav'); return; }
       if (t.closest('[data-close-drawer]') || t.closest('[data-overlay]')) { closeDrawer(); return; }
@@ -500,12 +528,12 @@
   }
 
   // Shared helpers for page scripts (collection.js, product.js ...)
-  WC.ui = { card: card, icon: icon, url: url, coll: coll, prodUrl: prodUrl, esc: esc, money: money, was: was, save: save, cut: cut, byId: byId, initCarousels: initCarousels, ctrlHtml: ctrlHtml, openDrawer: openDrawer, closeDrawer: closeDrawer, toast: toast, addToCart: addToCart, abvLine: abvLine };
+  WC.ui = { card: card, icon: icon, url: url, coll: coll, prodUrl: prodUrl, esc: esc, money: money, was: was, save: save, cut: cut, byId: byId, initCarousels: initCarousels, ctrlHtml: ctrlHtml, openDrawer: openDrawer, closeDrawer: closeDrawer, toast: toast, addToCart: addToCart, abvLine: abvLine, cart: cart, setCart: setCart, wish: wish, toggleWish: toggleWish, wishBtn: wishBtn, store: STORE };
 
   function init() {
     renderHeader(); renderFooter(); bind(); bindMega(); bindSearch(); home();
     var pg = WC.pages && WC.pages[document.body.dataset.page]; if (pg) pg();
-    renderCart(); initCarousels(document.querySelector('main')); ageGate();
+    renderCart(); renderWish(); initCarousels(document.querySelector('main')); ageGate();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })(window.WC);

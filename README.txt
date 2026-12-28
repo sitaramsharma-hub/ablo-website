@@ -105,3 +105,21 @@ Edit in assets/js/product.js:
 Product text (description, tasting notes, sizes, prices) comes from
 assets/js/products.js. Add more photos to a product's "gallery" list and
 thumbnails appear under the main photo automatically.
+
+PAGE 4 - CART, WISHLIST & ACCOUNT  (pages/cart.html, pages/wishlist.html, pages/account.html)
+---------------------------------------------------------------------------------------------
+Cart: product table with quantity and remove, free-delivery progress bar,
+pickup / delivery choice, order note, 18+ confirmation and Checkout Now.
+Wishlist: tap the heart on any product card or product page; the header
+heart shows the count. "Add All To Cart" and "Clear wishlist" on the page.
+Account: login, register (pages/account.html#register) and password reset
+(#recover), with the member-benefits slider on the left.
+
+IMPORTANT - there is no online-store backend yet:
+  - the cart and wishlist are saved in the shopper's own browser;
+  - Checkout Now shows a "checkout coming soon - call a store" message;
+  - the account forms check what is typed, then show a "coming soon"
+    message. Nothing is sent or stored (passwords are never saved).
+Edit those messages in TEXT at the top of assets/js/pages.js. When checkout
+or customer accounts are connected (e.g. Shopify, WooCommerce), replace
+checkout() and submitAccount() in the same file.
