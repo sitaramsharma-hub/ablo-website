@@ -578,6 +578,7 @@ ul, ol { padding: 0; list-style: none; }
 .fd-sum .icon { margin-left: auto; width: 20px; height: 20px; }
 .fd-dot { color: var(--red); font-size: 17px; }
 .fd-panel { padding: 0 20px 24px; display: grid; gap: 14px; }
+.fd-panel[hidden] { display: none; }
 .fd-opt { display: flex; align-items: center; gap: 12px; font-size: 16px; cursor: pointer; }
 .fd-opt input { width: 18px; height: 18px; accent-color: var(--red); margin: 0; }
 .fd-opt small { color: var(--muted); font-size: 14px; }
