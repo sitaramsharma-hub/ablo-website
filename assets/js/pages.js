@@ -15,8 +15,6 @@
 
   // [PLACEHOLDER] Wording shown until online checkout and customer accounts are connected.
   var TEXT = {
-    checkoutTitle: 'Online checkout is coming soon',
-    checkoutBody: 'We’re finishing our secure online checkout. To place this order today, call either store and we’ll have it ready for pickup or same-day delivery. Your cart is saved on this device.',
     accountSoon: 'Online accounts are launching soon. Thanks for your patience — in the meantime you can save favourites to your wishlist and order by phone or in store.',
     recoverSent: 'If an account exists for that email, we’ll send a link to reset your password.'
   };
@@ -97,13 +95,11 @@
     }
 
     function checkout() {
-      var age = root.querySelector('[data-ct-age]'), err = root.querySelector('[data-ct-err]'), msg = root.querySelector('[data-ct-msg]');
+      var age = root.querySelector('[data-ct-age]'), err = root.querySelector('[data-ct-err]');
       if (!age.checked) { err.textContent = 'Please confirm you are ' + S.legalAge + ' or older to continue.'; age.focus(); return; }
       err.textContent = '';
-      msg.innerHTML = '<h3>' + esc(TEXT.checkoutTitle) + '</h3><p>' + esc(TEXT.checkoutBody) + '</p><ul>' + S.stores.map(function (st) {
-        return '<li>' + icon('phone') + '<span><b>' + esc(st.address) + '</b> ' + esc(st.phone) + '</span></li>';
-      }).join('') + '</ul>';
-      msg.hidden = false; msg.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      sessionStorage.setItem('ablo_method', method);
+      location.href = U.url('pages/checkout.html');
     }
 
     root.addEventListener('click', function (e) { if (e.target.closest('[data-checkout]')) checkout(); });

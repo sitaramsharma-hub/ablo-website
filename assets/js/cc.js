@@ -16,6 +16,9 @@
     legalAge: 18,
     email: '[store email]',        // [PLACEHOLDER] contact-form messages go to this address
     freeDelivery: 150,
+    deliveryFee: null,             // [PLACEHOLDER] fee for delivery orders under freeDelivery, e.g. 9.99 (null = "confirmed by phone")
+    gst: 0.05,                     // GST in Alberta (no PST)
+    deposit: { small: 0.10, large: 0.25 }, // Alberta beverage container deposit: 1 L or less / over 1 L
     stores: [
       { address: '[Store address 1], Calgary, AB', phone: '[Phone number]', hours: [['Monday to Thursday', '10am - 10pm'], ['Friday & Saturday', '10am - 11pm'], ['Sunday', '11am - 9pm']] },
       { address: '[Store address 2], Calgary, AB', phone: '[Phone number]', hours: [['Monday to Thursday', '10am - 10pm'], ['Friday & Saturday', '10am - 11pm'], ['Sunday', '11am - 9pm']] }
@@ -267,7 +270,7 @@
         '<div style="text-align:right">' + money(p.price * l.qty) + '<br><button class="rm" type="button" data-rm="' + p.id + '">Remove</button></div></div>';
     }).join('') + '</div>';
     var left = STORE.freeDelivery - sub;
-    foot.innerHTML = '<div class="cart-foot"><div class="row"><span>Subtotal</span><b>' + money(sub) + '</b></div><small>' + (left > 0 ? 'Add ' + money(left) + ' more for free delivery.' : 'You qualify for free delivery!') + ' Taxes and deposit calculated at checkout.</small><a class="btn-red" href="' + url('pages/cart.html') + '">Checkout</a></div>';
+    foot.innerHTML = '<div class="cart-foot"><div class="row"><span>Subtotal</span><b>' + money(sub) + '</b></div><small>' + (left > 0 ? 'Add ' + money(left) + ' more for free delivery.' : 'You qualify for free delivery!') + ' Taxes and deposit calculated at checkout.</small><a class="btn-red" href="' + url('pages/checkout.html') + '">Checkout</a><a class="cart-view" href="' + url('pages/cart.html') + '">View cart</a></div>';
   }
 
   /* ======================================================================

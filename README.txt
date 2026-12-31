@@ -163,3 +163,30 @@ Edit:
   - Brands: add a tile by copying an <a class="brand-card br-card"> block in
     brands.html; data-brand must match the brand name in products.js, and
     data-group sets which filter it appears under.
+
+PAGE 7 - CHECKOUT  (pages/checkout.html, assets/js/checkout.js)
+---------------------------------------------------------------
+Reached from "Checkout Now" on the cart page and "Checkout" in the cart
+drawer. Steps: Contact > Pickup or delivery (store, day and time / Calgary
+address, postal code checked) > Age verification (date of birth, must be
+18+) > Payment > Order note > Place order > Confirmation (order number,
+details, print button). Order summary shows subtotal, pickup/delivery,
+GST 5% and the Alberta bottle deposit (10c up to 1 L, 25c over 1 L).
+Form details are kept while the visitor browses (this browser tab only).
+
+Settings in STORE (assets/js/cc.js):
+  - deliveryFee [PLACEHOLDER]: fee for delivery orders under $150, e.g. 9.99.
+    While null, checkout says the fee is "Confirmed by phone".
+  - email [PLACEHOLDER]: once set, "Place order" opens the customer's email
+    app with the full order addressed to the store. Until then, the
+    confirmation asks the customer to call the store with their order number.
+  - gst / deposit: tax and container deposit rates.
+
+IMPORTANT - no online payment yet:
+  Customers pay at pickup or on delivery (card or cash) after the ID check;
+  no card details are collected. Please confirm with the client that this
+  works for them. To take real orders/payments online, replace
+  submitOrder() in assets/js/checkout.js with a proper order system (e.g. a
+  PHP script on Hostinger that emails the order, or a platform like Shopify).
+  Never add card number fields to this page yourself - use a payment
+  provider's secure checkout.
