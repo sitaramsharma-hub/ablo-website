@@ -123,3 +123,22 @@ IMPORTANT - there is no online-store backend yet:
 Edit those messages in TEXT at the top of assets/js/pages.js. When checkout
 or customer accounts are connected (e.g. Shopify, WooCommerce), replace
 checkout() and submitAccount() in the same file.
+
+PAGE 5 - ABOUT, CONTACT & FAQ  (pages/about.html, pages/contact.html, pages/faq.html)
+-------------------------------------------------------------------------------------
+About: banner, scrolling highlights, Our Story, brand statement, Why Shop
+With ABLO, events & corporate, What's Happening (anchors #rewards, #events,
+#news used by the menu), Visit Our Stores / Gift Ideas, and a shop CTA.
+Contact: intro, store cards (#hours), FAQ banner and a message form.
+FAQ: 7 topics (Ordering, Pickup, Delivery, Returns, ID & Age, Gifts &
+Corporate, Rewards) - link straight to one with faq.html#delivery etc.
+
+Edit:
+  - Page wording: directly in the three HTML files.
+  - Store addresses, phones, hours: STORE in assets/js/cc.js (shown on the
+    contact page, footer and header automatically).
+  - STORE.email in assets/js/cc.js [PLACEHOLDER]: once set, the contact
+    form opens the visitor's email app with the message addressed to it.
+    (Ask if you want a server-side form instead - Hostinger supports PHP.)
+  - The "Our Story" text and FAQ answers are written as sensible defaults;
+    please have the client confirm policies (returns, delivery fee, pickup).

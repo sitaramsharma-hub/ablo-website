@@ -14,6 +14,7 @@
   var STORE = {
     name: 'AB Liquor Outlet',
     legalAge: 18,
+    email: '[store email]',        // [PLACEHOLDER] contact-form messages go to this address
     freeDelivery: 150,
     stores: [
       { address: '[Store address 1], Calgary, AB', phone: '[Phone number]', hours: [['Monday to Thursday', '10am - 10pm'], ['Friday & Saturday', '10am - 11pm'], ['Sunday', '11am - 9pm']] },
@@ -62,6 +63,15 @@
     repeat: '<path d="M17 2l4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 0 1-3 3H3"/>',
     facebook: '<path d="M15 3h-2.5A3.5 3.5 0 0 0 9 6.5V9H7v3h2v9h3v-9h2.5l.5-3h-3V7a1 1 0 0 1 1-1h2z"/>',
     instagram: '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/>',
+    truck: '<path d="M3 6h11v10H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/>',
+    store: '<path d="M4 10v10h16V10M3 6l1.5-3h15L21 6v1.5a2.5 2.5 0 0 1-5 0 2.5 2.5 0 0 1-5 0 2.5 2.5 0 0 1-5 0A2.5 2.5 0 0 1 3 7.5zM10 20v-5h4v5"/>',
+    box: '<path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5zM3 7.5l9 4.5 9-4.5M12 12v9"/>',
+    idcard: '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2.2"/><path d="M5.5 16.5c.6-1.6 1.9-2.5 3.5-2.5s2.9.9 3.5 2.5M14.5 10h4M14.5 13.5h3"/>',
+    gift: '<rect x="3" y="8" width="18" height="4"/><path d="M5 12v9h14v-9M12 8v13M12 8S10.5 3 8 3.5 7 8 12 8zm0 0s1.5-5 4-4.5S17 8 12 8z"/>',
+    clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6 8.5 7 8.5-7"/>',
+    glass: '<path d="M7 3h10l-1 7a4 4 0 0 1-8 0zM12 14v7M8.5 21h7"/>',
+    users: '<circle cx="9" cy="8" r="3.2"/><path d="M3 20c.8-3.5 3.2-5.5 6-5.5s5.2 2 6 5.5M15.5 4.8a3.2 3.2 0 0 1 0 6.4M17.5 14.8c1.8.8 3 2.6 3.5 5.2"/>',
     leaf: '<path d="M12 2 13.6 5.4 15.5 4.6 14.9 8.7 17.5 6.1 18.2 7.8 21 7.2 19.9 10.2 21.2 11 16.8 14.4 17.4 16 13 15.3 13.3 20.4 10.7 20.4 11 15.3 6.6 16 7.2 14.4 2.8 11 4.1 10.2 3 7.2 5.8 7.8 6.5 6.1 9.1 8.7 8.5 4.6 10.4 5.4Z"/>',
     trash: '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/>', eye: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>', eyeoff: '<path d="M3 3l18 18M10.6 5.1A10.4 10.4 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.2 4.2M6.6 6.6A17 17 0 0 0 2 12s3.5 7 10 7a9.7 9.7 0 0 0 5.4-1.6M9.9 9.9a3 3 0 0 0 4.2 4.2"/>', lock: '<rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',
     xsoc: '<path d="M4 4l16 16M20 4 4 20"/>'
