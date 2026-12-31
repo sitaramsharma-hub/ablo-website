@@ -87,6 +87,39 @@
     window.addEventListener('hashchange', function () { show(location.hash.replace('#', '')); });
   }
 
+  // ---- Brands: product counts + category filter ----
+  function brands() {
+    var grid = document.querySelector('[data-br-grid]'); if (!grid) return;
+    var cards = [].slice.call(grid.querySelectorAll('.br-card')), sum = document.querySelector('[data-br-sum]');
+    cards.forEach(function (c) {
+      var n = (WC.products || []).filter(function (p) { return p.brand === c.dataset.brand; }).length;
+      var el = c.querySelector('[data-brand-count]'); if (el) el.textContent = n + (n === 1 ? ' product' : ' products');
+    });
+    var chips = [].slice.call(document.querySelectorAll('.br-chip'));
+    function apply(g) {
+      var shown = 0;
+      chips.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.group === g)); });
+      cards.forEach(function (c) { var on = g === 'all' || c.dataset.group === g; c.hidden = !on; if (on) shown++; });
+      if (sum) sum.textContent = 'Showing ' + shown + ' brand' + (shown === 1 ? '' : 's');
+    }
+    chips.forEach(function (b) { b.addEventListener('click', function () { apply(b.dataset.group); history.replaceState(null, '', b.dataset.group === 'all' ? location.pathname : '#' + b.dataset.group); }); });
+    function fromHash() { var h = location.hash.replace('#', ''); apply(chips.some(function (b) { return b.dataset.group === h; }) ? h : 'all'); }
+    fromHash(); window.addEventListener('hashchange', fromHash);
+  }
+
+  // ---- Policy pages: highlight the section in view in the side menu ----
+  function policyToc() {
+    var links = [].slice.call(document.querySelectorAll('[data-toc] a')); if (!links.length || !('IntersectionObserver' in window)) return;
+    var map = {}; links.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { links.forEach(function (a) { a.removeAttribute('aria-current'); }); var a = map[e.target.id]; if (a) a.setAttribute('aria-current', 'true'); } });
+    }, { rootMargin: '-200px 0px -60% 0px' });
+    Object.keys(map).forEach(function (id) { var s = document.getElementById(id); if (s) io.observe(s); });
+  }
+
+  WC.pages.brands = function () { brands(); };
+  WC.pages.policy = function () { policyToc(); };
+
   WC.pages.about = function () { /* static page */ };
   WC.pages.contact = function () { storeCards(WC.ui); contactForm(WC.ui); };
   WC.pages.faq = function () { faq(); };

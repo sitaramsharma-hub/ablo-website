@@ -142,3 +142,24 @@ Edit:
     (Ask if you want a server-side form instead - Hostinger supports PHP.)
   - The "Our Story" text and FAQ answers are written as sensible defaults;
     please have the client confirm policies (returns, delivery fee, pickup).
+
+PAGE 6 - SHIPPING, RETURNS, PRIVACY, TERMS & BRANDS
+---------------------------------------------------
+pages/shipping.html, returns.html, privacy.html, terms.html share one layout:
+banner, sticky "On this page" menu (highlights the section you're reading),
+the policy text, and related-page links at the end.
+pages/brands.html: every brand as a tile with its product count, filters
+(All / Korean Soju / Canadian Craft / Wine & Sparkling, also via
+brands.html#soju etc.), each tile opens that brand's products.
+
+Edit:
+  - Policy wording: directly in the HTML files. Yellow boxes marked
+    [PLACEHOLDER] show details the client must supply (delivery fee, cut-off
+    time, delivery area, return window, privacy contact). Delete each box
+    once the real detail is filled in.
+  - Have the Privacy Policy and Terms reviewed by the client (ideally with a
+    legal advisor) before launch - they are a sensible starting draft.
+  - "Last updated" date: top of each policy page.
+  - Brands: add a tile by copying an <a class="brand-card br-card"> block in
+    brands.html; data-brand must match the brand name in products.js, and
+    data-group sets which filter it appears under.
